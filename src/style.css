@@ -1,0 +1,173 @@
+@font-face {
+  font-family: "Portada";
+  src: url("./fonts/Portada/PortadaARA-Regular.otf");
+}
+
+@font-face {
+  font-family: "digiRastin";
+  src: url("./fonts/DigiRastinPlus/DigiRastinPlusLine.ttf");
+}
+
+:root{
+  --color-primaryBlue: #6870ff;
+  --color-secondaryBlue: #4a3fff;
+
+  --color-primaryGray: #f6f5fa;
+  --color-secondaryGray: #eef1fa;
+
+  --font-primary: "Portada";
+  --font-secondary: "digiRastin";
+}
+
+/* Default Settings */
+
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html{
+  background-color: var(--color-primaryGray);
+}
+
+main{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  font-family: var(--font-primary);
+}
+
+section{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Header */
+.acc-header-section{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem;
+  text-align: center;
+}
+
+.acc-main-title{
+  font-size: 2.5rem;
+}
+
+
+/* Accordion */
+.acc-wrapper{
+  max-width: 83rem;
+  padding: 0 1rem;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.acc-container{
+  background: linear-gradient(to left, var(--color-primaryBlue) 0%, var(--color-secondaryBlue) 70%);
+  display: flex;
+  border-radius: 1.25rem;
+  box-shadow: 0px 10px 12px rgba(0, 0, 0, 0.1);
+  padding: 2.25rem .675rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.acc-inner{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.acc-header{
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.acc-number{
+  font-size: 8.5rem;
+  font-family: var(--font-secondary);
+  position: absolute;
+  right: -1.25rem;
+  background: linear-gradient(to right, transparent 5%, black 50%);
+  -webkit-background-clip: text; /* for Chrome/Safari */
+  -webkit-text-fill-color: transparent; /* for Chrome/Safari */
+  background-clip: text; /* for Firefox */
+  opacity: 0.2;
+  z-index: 5;
+}
+
+.acc-title{
+  color: var(--color-primaryGray);
+  font-size: 1.25rem;
+  z-index: 10;
+}
+
+.acc-desc {
+  color: var(--color-primaryGray);
+  text-align: right;
+  max-height: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  transition: max-height 0.35s ease, margin 0.35s ease;
+  z-index: 10;
+}
+
+/* Icon Buttons */
+.acc-actions{
+  position: relative;
+  color: var(--color-primaryGray);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.acc-actions .plus-icon{
+  transition: opacity .25s ease, transform .3s ease;
+}
+
+.acc-actions .close-icon{
+  position: absolute;
+  opacity: 0;
+  transition: opacity .25s ease, transform .3s ease;
+}
+
+/* animations */
+.acc-container.active .acc-desc {
+  margin-top: 2rem;
+}
+
+.acc-container.active .plus-icon {
+  opacity: 0;
+  transform: rotate(180deg);
+}
+
+.acc-container.active .close-icon {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+/* Breakpoints */
+
+@media screen and (min-width: 836px) {
+  .acc-wrapper{
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 2rem;
+  }
+}
